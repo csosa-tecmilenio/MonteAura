@@ -1,0 +1,18 @@
+language: java
+
+jdk:
+  - openjdk17
+
+cache:
+  directories:
+    - $HOME/.m2
+
+# Compila y ejecuta las pruebas JUnit en cada push y pull request.
+script:
+  - mvn -B test
+
+branches:
+  only:
+    - main
+    - develop
+    - /^feature\/.*$/
