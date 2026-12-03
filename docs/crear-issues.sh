@@ -49,4 +49,4 @@ for f in "$DIR"/*.md; do
 done
 
 # El issue 1 (CI) quedó resuelto en develop con la configuración inicial.
-run issue comment 1 --repo "$REPO" --body "Resuelto en develop: se agregó JUnit 5 y el archivo .travis.yml. Falta activar el repositorio en Travis CI."
+run issue comment 1 --repo "$REPO" --body "Resuelto en develop: se agregó JUnit 5 y el archivo .drone.yml. Falta activar el repositorio en Drone CI."

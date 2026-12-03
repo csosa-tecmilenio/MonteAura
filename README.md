@@ -45,7 +45,7 @@ docs/
 mvn test
 ```
 
-La integración continua (Travis CI, archivo `.travis.yml`) compila el proyecto y ejecuta las pruebas en cada push y pull request. Requiere JDK 17 o superior.
+La integración continua (Drone CI, archivo `.drone.yml`) compila el proyecto y ejecuta las pruebas en cada push y pull request. Requiere JDK 17 o superior.
 
 ## Datos de la empresa
 
