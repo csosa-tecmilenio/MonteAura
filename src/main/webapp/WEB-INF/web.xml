@@ -18,5 +18,9 @@
             <page-encoding>UTF-8</page-encoding>
             <include-prelude>/WEB-INF/vistas/prelude.jspf</include-prelude>
         </jsp-property-group>
+        <jsp-property-group>
+            <url-pattern>*.jspf</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+        </jsp-property-group>
     </jsp-config>
 </web-app>
