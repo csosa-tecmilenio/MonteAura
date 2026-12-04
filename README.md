@@ -5,17 +5,19 @@ Proyecto integrador del certificado de Java de Tecmilenio.
 
 ## Tabla de contenidos
 
-1. [Resumen ejecutivo](#1-resumen-ejecutivo)
-   - [Descripción](#descripción) · [Problema identificado](#problema-identificado) · [Solución](#solución) · [Arquitectura](#arquitectura)
-2. [Requerimientos](#2-requerimientos)
-3. [Instalación](#3-instalación)
-   - [Ambiente de desarrollo](#ambiente-de-desarrollo) · [Pruebas manuales y automáticas](#cómo-ejecutar-las-pruebas) · [Producción en un ambiente local](#implementación-en-producción-ambiente-local)
-4. [Configuración](#4-configuración)
-5. [Uso](#5-uso)
-   - [Usuario final](#usuario-final) · [Usuario administrador](#usuario-administrador)
-6. [Contribución](#6-contribución)
-7. [Roadmap](#7-roadmap)
-8. [Estructura del repositorio](#8-estructura-del-repositorio)
+La documentación completa también está en la [wiki del repositorio](https://github.com/csosa-tecmilenio/MonteAura/wiki). Cada sección se puede leer en este archivo o en la wiki.
+
+| Sección | En este README | En la wiki |
+|---|---|---|
+| Resumen ejecutivo: descripción, problema identificado, solución y arquitectura | [Ir](#1-resumen-ejecutivo) | [Inicio](https://github.com/csosa-tecmilenio/MonteAura/wiki/Home) |
+| Requerimientos: servidores, paquetes y versión de Java | [Ir](#2-requerimientos) | [Requerimientos](https://github.com/csosa-tecmilenio/MonteAura/wiki/Requerimientos) |
+| Instalación: ambiente de desarrollo, pruebas y producción | [Ir](#3-instalación) | [Instalación](https://github.com/csosa-tecmilenio/MonteAura/wiki/Instalacion) |
+| Configuración | [Ir](#4-configuración) | [Configuración](https://github.com/csosa-tecmilenio/MonteAura/wiki/Configuracion) |
+| Uso: usuario final | [Ir](#usuario-final) | [Usuario final](https://github.com/csosa-tecmilenio/MonteAura/wiki/Usuario-final) |
+| Uso: usuario administrador | [Ir](#usuario-administrador) | [Administrador](https://github.com/csosa-tecmilenio/MonteAura/wiki/Administrador) |
+| Contribución | [Ir](#6-contribución) | [Contribución](https://github.com/csosa-tecmilenio/MonteAura/wiki/Contribucion) |
+| Roadmap | [Ir](#7-roadmap) | [Roadmap](https://github.com/csosa-tecmilenio/MonteAura/wiki/Roadmap) |
+| Estructura del repositorio | [Ir](#8-estructura-del-repositorio) | |
 
 ---
 
@@ -103,7 +105,7 @@ Se despliega en el servidor de Monte Aura, dentro de su red local. Para la versi
    ```
    asadmin deploy --force=true --contextroot MonteAura target/MonteAura.war
    ```
-4. Abre `http://servidor:8080/MonteAura/` desde cualquier equipo de la red local.
+4. Abre `http://servidor:8080/MonteAura/` desde cualquier equipo de la red local. El puerto HTTP depende de tu instalación de GlassFish (por defecto 8080; si tu servidor usa otro, por ejemplo 8081, usa ese).
 5. Para actualizar a una versión nueva repite el paso 3 con el WAR nuevo.
 
 > Los datos viven en memoria: al reiniciar GlassFish o volver a desplegar el WAR se pierden y vuelven los datos de ejemplo (o el sistema vacío si se desactivan). La persistencia en base de datos está pendiente en el roadmap.
