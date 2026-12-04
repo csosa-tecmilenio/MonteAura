@@ -240,9 +240,7 @@ src/test/java/...          Pruebas JUnit 5
 docs/
   arquitectura.png         Diagrama de la arquitectura
   pruebas-aceptacion.md    Casos de aceptación
-  guion-demo.md            Guion del video de demostración
   issues/                  Detalle de cada tarea (descripción, análisis y solución)
-  *.sh                     Scripts para crear issues, pull requests y versiones (GitHub CLI)
 .drone.yml                 Integración continua
 ```
 
