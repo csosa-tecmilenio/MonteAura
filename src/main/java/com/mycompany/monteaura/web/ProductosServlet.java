@@ -60,7 +60,7 @@ public class ProductosServlet extends HttpServlet {
     }
 
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException {
+    protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         Servicios servicios = Servicios.de(getServletContext());
         ProduccionService produccion = servicios.produccion();
         HttpSession sesion = req.getSession();
@@ -70,13 +70,22 @@ public class ProductosServlet extends HttpServlet {
             for (Insumo insumo : servicios.inventario().listar()) {
                 String cantidad = req.getParameter("cantidad_" + insumo.getId());
                 if (cantidad != null && !cantidad.isBlank()) {
-                    receta.agregar(insumo.getId(), Formularios.decimal(cantidad, "cantidad de " + insumo.getNombre()));
+                    double valor = Formularios.decimal(cantidad, "cantidad de " + insumo.getNombre());
+                    if (valor < 0) {
+                        throw new InventarioException("La cantidad de " + insumo.getNombre() + " no puede ser negativa");
+                    }
+                    if (valor > 0) {
+                        receta.agregar(insumo.getId(), valor);
+                    }
                 }
             }
             Producto producto = produccion.crearProducto(nombre, receta);
             sesion.setAttribute("mensaje", "Producto creado: " + producto.getNombre());
         } catch (InventarioException e) {
+            // Se vuelve a mostrar el formulario con lo que el usuario ya había escrito.
             sesion.setAttribute("error", e.getMessage());
+            doGet(req, res);
+            return;
         }
         res.sendRedirect(req.getContextPath() + "/app/productos");
     }

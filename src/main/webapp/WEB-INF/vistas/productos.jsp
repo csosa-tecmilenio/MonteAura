@@ -13,15 +13,16 @@
         <form method="post" action="${pageContext.request.contextPath}/app/productos">
             <div class="mb-3">
                 <label class="form-label" for="nombre">Nombre del producto</label>
-                <input class="form-control" id="nombre" name="nombre" required>
+                <input class="form-control" id="nombre" name="nombre" value="<c:out value="${param.nombre}"/>" required>
             </div>
             <p class="mb-2">Cantidad de cada insumo por pieza (deja en blanco los que no use):</p>
             <div class="row g-2 mb-3">
                 <c:forEach var="i" items="${insumos}">
+                    <c:set var="campo" value="cantidad_${i.id}"/>
                     <div class="col-md-6">
                         <div class="input-group">
                             <span class="input-group-text" style="min-width: 60%"><c:out value="${i.nombre}"/></span>
-                            <input class="form-control" name="cantidad_${i.id}" placeholder="0">
+                            <input class="form-control" name="${campo}" value="<c:out value="${param[campo]}"/>" placeholder="no lo usa">
                             <span class="input-group-text"><c:out value="${i.unidad}"/></span>
                         </div>
                     </div>
