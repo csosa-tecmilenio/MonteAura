@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monte Aura | ${titulo}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<c:if test="${not empty sessionScope.usuario}">
+<nav class="navbar navbar-expand-md navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="${pageContext.request.contextPath}/app/inicio">Monte Aura</a>
+        <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/app/inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/app/insumos">Insumos</a></li>
+            <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/app/productos">Productos</a></li>
+            <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/app/produccion">Producción</a></li>
+        </ul>
+        <form method="post" action="${pageContext.request.contextPath}/logout" class="d-flex align-items-center">
+            <span class="navbar-text me-3"><c:out value="${sessionScope.usuario}"/></span>
+            <button class="btn btn-outline-light btn-sm" type="submit">Cerrar sesión</button>
+        </form>
+    </div>
+</nav>
+</c:if>
+<main class="container pb-5">
+<c:if test="${not empty sessionScope.mensaje}">
+    <div class="alert alert-success"><c:out value="${sessionScope.mensaje}"/></div>
+    <c:remove var="mensaje" scope="session"/>
+</c:if>
+<c:if test="${not empty sessionScope.error}">
+    <div class="alert alert-danger"><c:out value="${sessionScope.error}"/></div>
+    <c:remove var="error" scope="session"/>
+</c:if>

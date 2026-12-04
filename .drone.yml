@@ -1,0 +1,19 @@
+kind: pipeline
+type: docker
+name: pruebas
+
+platform:
+  os: linux
+  arch: arm64
+
+trigger:
+  branch:
+    - main
+    - develop
+    - feature/*
+
+steps:
+  - name: pruebas-junit
+    image: maven:3.9-eclipse-temurin-17
+    commands:
+      - mvn -B test
